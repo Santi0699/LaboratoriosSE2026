@@ -1,0 +1,102 @@
+# Reading pref.tcl
+# do Laboratorio7_run_msim_rtl_vhdl.do
+# if {[file exists rtl_work]} {
+# 	vdel -lib rtl_work -all
+# }
+# vlib rtl_work
+# vmap work rtl_work
+# Model Technology ModelSim - Intel FPGA Edition vmap 2020.1 Lib Mapping Utility 2020.02 Feb 28 2020
+# vmap work rtl_work 
+# Copying E:/intelFPGA_lite/20.1/modelsim_ase/win32aloem/../modelsim.ini to modelsim.ini
+# Modifying modelsim.ini
+# 
+# vcom -93 -work work {E:/Laboratorio7/medio_sumador.vhd}
+# Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 23:09:59 on Dec 03,2026
+# vcom -reportprogress 300 -93 -work work E:/Laboratorio7/medio_sumador.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity medio_sumador
+# -- Compiling architecture rtl of medio_sumador
+# End time: 23:09:59 on Dec 03,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vcom -93 -work work {E:/Laboratorio7/sumador_completo.vhd}
+# Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 23:10:00 on Dec 03,2026
+# vcom -reportprogress 300 -93 -work work E:/Laboratorio7/sumador_completo.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity sumador_completo
+# -- Compiling architecture estructural of sumador_completo
+# -- Loading entity medio_sumador
+# End time: 23:10:00 on Dec 03,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vcom -93 -work work {E:/Laboratorio7/sumador_n.vhd}
+# Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 23:10:00 on Dec 03,2026
+# vcom -reportprogress 300 -93 -work work E:/Laboratorio7/sumador_n.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity sumador_n
+# -- Compiling architecture estructural of sumador_n
+# -- Loading entity sumador_completo
+# End time: 23:10:00 on Dec 03,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# 
+# vcom -93 -work work {E:/Laboratorio7/sumador4_bdf.vhd}
+# Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 23:10:00 on Dec 03,2026
+# vcom -reportprogress 300 -93 -work work E:/Laboratorio7/sumador4_bdf.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity sumador4_bdf
+# -- Compiling architecture bdf_type of sumador4_bdf
+# End time: 23:10:00 on Dec 03,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vcom -93 -work work {E:/Laboratorio7/tb_sumador_n.vhd}
+# Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 23:10:00 on Dec 03,2026
+# vcom -reportprogress 300 -93 -work work E:/Laboratorio7/tb_sumador_n.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity tb_sumador_n
+# -- Compiling architecture sim of tb_sumador_n
+# -- Loading entity sumador4_bdf
+# End time: 23:10:00 on Dec 03,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# 
+# vsim -t 1ps -L altera -L lpm -L sgate -L altera_mf -L altera_lnsim -L cycloneive -L rtl_work -L work -voptargs="+acc"  tb_sumador_n
+# vsim -t 1ps -L altera -L lpm -L sgate -L altera_mf -L altera_lnsim -L cycloneive -L rtl_work -L work -voptargs=""+acc"" tb_sumador_n 
+# Start time: 23:10:00 on Dec 03,2026
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.numeric_std(body)
+# Loading work.tb_sumador_n(sim)
+# Loading work.sumador4_bdf(bdf_type)
+# Loading work.sumador_completo(estructural)
+# Loading work.medio_sumador(rtl)
+# 
+# add wave *
+# view structure
+# .main_pane.structure.interior.cs.body.struct
+# view signals
+# .main_pane.objects.interior.cs.body.tree
+# run -all
+# ** Note: tb_sumador_n (N=4): 512 casos OK
+#    Time: 5120 ns  Iteration: 0  Instance: /tb_sumador_n
+# WARNING: No extended dataflow license exists
+# Error: invalid command name "::.main_pane.dataflow.interior.cs.body.pw.df.c"
+# Error: invalid command name "::.main_pane.dataflow.interior.cs.body.pw.df.c"
+# Error: invalid command name "::.main_pane.dataflow.interior.cs.body.pw.df.c"
+# Error: invalid command name "::.main_pane.dataflow.interior.cs.body.pw.df.c"
+# Error: invalid command name "::.main_pane.dataflow.interior.cs.body.pw.df.c"
+# Error: invalid command name "::.main_pane.dataflow.interior.cs.body.pw.df.c"
+# End time: 23:33:59 on Dec 03,2026, Elapsed time: 0:23:59
+# Errors: 0, Warnings: 0

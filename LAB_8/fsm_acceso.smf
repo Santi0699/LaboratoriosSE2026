@@ -1,0 +1,186 @@
+/*
+WARNING: Do NOT edit the input and output ports in this file in a text
+editor if you plan to continue editing the block that represents it in
+the Block Editor! File corruption is VERY likely to occur.
+*/
+VERSION = "3.0";
+HEADER
+(
+	GENERAL{
+		RMODE = "S";
+		RA_LEVEL = "H";
+		HOPT = "VLOG";
+	}
+
+	SPORT{
+		NAME = "reset";
+		PTYPE = "RI";
+		REG = "N";
+		OUTS = "N";
+	}
+
+	SPORT{
+		NAME = "clock";
+		PTYPE = "CI";
+		REG = "N";
+		OUTS = "N";
+	}
+
+	SPORT{
+		NAME = "validar";
+		PTYPE = "OI";
+		REG = "N";
+		OUTS = "N";
+	}
+
+	SPORT{
+		NAME = "codigo_ok";
+		PTYPE = "OI";
+		REG = "N";
+		OUTS = "N";
+	}
+
+	SPORT{
+		NAME = "led_espera";
+		PTYPE = "OU";
+		REG = "N";
+		OUTS = "C";
+	}
+
+	SPORT{
+		NAME = "led_aceptado";
+		PTYPE = "OU";
+		REG = "N";
+		OUTS = "C";
+	}
+
+	SPORT{
+		NAME = "led_rechazado";
+		PTYPE = "OU";
+		REG = "N";
+		OUTS = "C";
+	}
+
+	STATE{
+		NAME = "ESPERA";
+		STYPE = "RE";
+		PT = (196,16);
+		OUTP = "led_espera";
+		OUT_VALUE = "1";
+		COND = "";
+		OUTP = "led_aceptado";
+		OUT_VALUE = "0";
+		COND = "";
+		OUTP = "led_rechazado";
+		OUT_VALUE = "0";
+		COND = "";
+	}
+
+	STATE{
+		NAME = "ACEPTADO";
+		STYPE = "NR";
+		PT = (40,216);
+		OUTP = "led_espera";
+		OUT_VALUE = "0";
+		COND = "";
+		OUTP = "led_aceptado";
+		OUT_VALUE = "1";
+		COND = "";
+		OUTP = "led_rechazado";
+		OUT_VALUE = "0";
+		COND = "";
+	}
+
+	STATE{
+		NAME = "RECHAZADO";
+		STYPE = "NR";
+		PT = (352,216);
+		OUTP = "led_espera";
+		OUT_VALUE = "0";
+		COND = "";
+		OUTP = "led_aceptado";
+		OUT_VALUE = "0";
+		COND = "";
+		OUTP = "led_rechazado";
+		OUT_VALUE = "1";
+		COND = "";
+	}
+
+	TRANS{
+		SSTATE = "ESPERA";
+		DSTATE = "ESPERA";
+		EQ = "~validar";
+		PT = (237,23);
+		PT = (252,-22);
+		PT = (188,-22);
+		PT = (203,23);
+		PT = (180,-45);
+	}
+
+	TRANS{
+		SSTATE = "ESPERA";
+		DSTATE = "ACEPTADO";
+		EQ = "validar & codigo_ok";
+		PT = (200,53);
+		PT = (144,88);
+		PT = (92,155);
+		PT = (71,217);
+		PT = (79,114);
+	}
+
+	TRANS{
+		SSTATE = "ESPERA";
+		DSTATE = "RECHAZADO";
+		EQ = "validar & ~codigo_ok";
+		PT = (227,63);
+		PT = (248,125);
+		PT = (300,192);
+		PT = (356,227);
+		PT = (235,166);
+	}
+
+	TRANS{
+		SSTATE = "ACEPTADO";
+		DSTATE = "ACEPTADO";
+		EQ = "~validar | (validar & codigo_ok)";
+		PT = (43,229);
+		PT = (-4,227);
+		PT = (14,288);
+		PT = (53,261);
+		PT = (-57,264);
+	}
+
+	TRANS{
+		SSTATE = "ACEPTADO";
+		DSTATE = "RECHAZADO";
+		EQ = "validar & ~codigo_ok";
+		PT = (87,248);
+		PT = (168,270);
+		PT = (272,270);
+		PT = (353,248);
+		PT = (190,282);
+	}
+
+	TRANS{
+		SSTATE = "RECHAZADO";
+		DSTATE = "RECHAZADO";
+		EQ = "~validar | (validar & ~codigo_ok)";
+		PT = (387,261);
+		PT = (426,288);
+		PT = (444,227);
+		PT = (397,229);
+		PT = (417,264);
+	}
+
+	TRANS{
+		SSTATE = "RECHAZADO";
+		DSTATE = "ACEPTADO";
+		EQ = "validar & codigo_ok";
+		PT = (353,232);
+		PT = (272,210);
+		PT = (168,210);
+		PT = (87,232);
+		PT = (190,198);
+	}
+)
+END

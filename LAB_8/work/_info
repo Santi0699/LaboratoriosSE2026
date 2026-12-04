@@ -1,0 +1,221 @@
+m255
+K4
+z2
+!s11e vcom 2020.1 2020.02, Feb 28 2020
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dE:/Laboratorio8
+Ecambiar_led
+Z1 w1796351577
+Z2 DPx3 std 6 textio 0 22 zE1`LPoLg^DX3Oz^4Fj1K3
+Z3 DPx4 ieee 14 std_logic_1164 0 22 cVAk:aDinOX8^VGI1ekP<3
+!i122 0
+R0
+Z4 8cambiar_led.vhd
+Z5 Fcambiar_led.vhd
+l0
+L15 1
+VTBzKlVW;:dXI>?TV?gLhS3
+!s100 ^7JFzM3h3SHa:i4C32;`d0
+Z6 OV;C;2020.1;71
+31
+Z7 !s110 1796385436
+!i10b 1
+Z8 !s108 1796385436.000000
+Z9 !s90 -reportprogress|300|-93|-work|work|sincronizador_2ff.vhd|detector_flanco.vhd|cambiar_led.vhd|
+Z10 !s107 cambiar_led.vhd|detector_flanco.vhd|sincronizador_2ff.vhd|
+!i113 1
+Z11 o-93 -work work
+Z12 tExplicit 1 CvgOpt 0
+Astructural
+Z13 DEx4 work 15 detector_flanco 0 22 l`ad1Cz<8@R0LAh2D:WB?0
+Z14 DEx4 work 17 sincronizador_2ff 0 22 GAL0dU81QG5lmV=b_=e]31
+R2
+R3
+Z15 DEx4 work 11 cambiar_led 0 22 TBzKlVW;:dXI>?TV?gLhS3
+!i122 0
+l30
+L23 37
+VDIMN>aH4XUZG^FWM2l4cZ1
+!s100 9d=AA^YzzlG^jID=zS3440
+R6
+31
+R7
+!i10b 1
+R8
+R9
+R10
+!i113 1
+R11
+R12
+Edetector_flanco
+Z16 w1796351578
+R2
+R3
+!i122 0
+R0
+Z17 8detector_flanco.vhd
+Z18 Fdetector_flanco.vhd
+l0
+L17 1
+Vl`ad1Cz<8@R0LAh2D:WB?0
+!s100 Rjil8``a``OJbbjn9zM[b3
+R6
+31
+R7
+!i10b 1
+R8
+R9
+R10
+!i113 1
+R11
+R12
+Artl
+R2
+R3
+R13
+!i122 0
+l28
+L26 16
+VXk4A?FMh=Q]B^^PJJ=Jkk0
+!s100 JPHDnP16FhPR_DAg;n[dG3
+R6
+31
+R7
+!i10b 1
+R8
+R9
+R10
+!i113 1
+R11
+R12
+Esincronizador_2ff
+Z19 w1796351580
+R2
+R3
+!i122 0
+R0
+Z20 8sincronizador_2ff.vhd
+Z21 Fsincronizador_2ff.vhd
+l0
+L8 1
+VGAL0dU81QG5lmV=b_=e]31
+!s100 B<[3f48e[@aPPb3Q`0DCZ3
+R6
+31
+R7
+!i10b 1
+R8
+R9
+R10
+!i113 1
+R11
+R12
+Artl
+R2
+R3
+R14
+!i122 0
+l22
+L16 25
+Vi=MhB8W]cnlOVlDU:MSA_2
+!s100 ZN_[hfTdY9eNB[3kCAcMW1
+R6
+31
+R7
+!i10b 1
+R8
+R9
+R10
+!i113 1
+R11
+R12
+Etb_cambiar_led
+Z22 w1796351581
+R2
+R3
+!i122 1
+R0
+Z23 8tb_cambiar_led.vhd
+Z24 Ftb_cambiar_led.vhd
+l0
+L10 1
+VYJ>09;ncQgYHeVCnbJdUP2
+!s100 dCEhn:J3JPJSJ6EB>k6BJ1
+R6
+31
+R7
+!i10b 1
+R8
+Z25 !s90 -reportprogress|300|-93|-work|work|tb_detector_flanco.vhd|tb_cambiar_led.vhd|
+!s107 tb_cambiar_led.vhd|tb_detector_flanco.vhd|
+!i113 1
+R11
+R12
+Asim
+R15
+R2
+R3
+DEx4 work 14 tb_cambiar_led 0 22 YJ>09;ncQgYHeVCnbJdUP2
+!i122 1
+l21
+L13 101
+V?WAf1ACD^]PDDDFh0i=jc0
+!s100 b:AFZO6USHcm8dgPF]5]O3
+R6
+31
+R7
+!i10b 1
+R8
+R25
+Z26 !s107 tb_cambiar_led.vhd|tb_detector_flanco.vhd|
+!i113 1
+R11
+R12
+Etb_detector_flanco
+Z27 w1796351582
+R2
+R3
+!i122 1
+R0
+Z28 8tb_detector_flanco.vhd
+Z29 Ftb_detector_flanco.vhd
+l0
+L16 1
+VEYb<cRJ:df`IM8Yfn4nW21
+!s100 AAR;50Y<fVU2QI1_QZCXH3
+R6
+31
+R7
+!i10b 1
+R8
+R25
+R26
+!i113 1
+R11
+R12
+Asim
+R13
+R14
+R2
+R3
+DEx4 work 18 tb_detector_flanco 0 22 EYb<cRJ:df`IM8Yfn4nW21
+!i122 1
+l31
+L19 91
+V1[l4`RO4bRHjiAPBD0=E<0
+!s100 4c[e^k0TOGF[d6^MVJj482
+R6
+31
+R7
+!i10b 1
+R8
+R25
+R26
+!i113 1
+R11
+R12

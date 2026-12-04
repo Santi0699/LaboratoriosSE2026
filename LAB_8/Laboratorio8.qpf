@@ -1,0 +1,7 @@
+# Quartus II 13.0 SP1 - Laboratorio 8
+QUARTUS_VERSION = "13.0"
+DATE = "20:00:00  December 03, 2026"
+
+# Revisions
+
+PROJECT_REVISION = "Laboratorio8"

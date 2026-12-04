@@ -1,0 +1,71 @@
+LABORATORIO 7 - PREGUNTAS DE ANALISIS
+=====================================
+
+1. Que diferencia existe entre entity, architecture, simbolo grafico e instancia?
+---------------------------------------------------------------------------------
+- Entity: define la interfaz del modulo (nombre, puertos de entrada/salida
+  y genericos). Es la "caja negra" vista desde afuera.
+- Architecture: describe el funcionamiento interno de esa entity (como se
+  calculan las salidas). Una misma entity puede tener varias architectures.
+- Simbolo grafico (.bsf): representacion de la entity para el editor de
+  bloques de Quartus, con los mismos puertos. Se genera desde el VHDL.
+- Instancia: una copia concreta de un modulo usada dentro de otro diseno
+  (por ejemplo MS1 y MS2 dentro de sumador_completo, o inst..inst5 en el
+  .bdf), con sus puertos conectados a senales. Cada instancia es hardware
+  separado.
+
+2. Por que un assert puede informar un error aunque el circuito sea correcto?
+   severity error siempre detiene la simulacion?
+-----------------------------------------------------------------------------
+- El assert compara la salida contra el valor que el testbench considera
+  correcto. Puede fallar con un circuito correcto si:
+    * el valor esperado del testbench esta mal (experimento del Hito 1),
+    * se lee la salida antes de que se actualice (falta el wait for),
+    * hay un error de conexion en el testbench (puertos mal asignados).
+- No. En ModelSim, por defecto, solo severity failure detiene la
+  simulacion. Con severity error se informa el mensaje y la simulacion
+  continua (se ve en el Hito 1: aparece el error y despues el resumen).
+  El umbral se cambia en Simulate > Runtime Options > Assertions.
+
+3. Por que el sumador de 4 bits necesita conexiones entre las etapas de acarreo?
+--------------------------------------------------------------------------------
+Porque cada bit puede generar un acarreo que suma 1 en el bit siguiente
+(de mayor peso). Sin la cadena Cout(i) -> Cin(i+1), cada etapa sumaria de
+forma aislada y el resultado seria incorrecto cada vez que hay acarreo.
+Ejemplo: 0001 + 0001 daria 0000 en lugar de 0010.
+Esa cadena de acarreo es ademas el camino mas largo (critico) del sumador
+de acarreo propagado.
+
+4. Que diferencia existe entre for generate en el diseno y for loop dentro
+   de un proceso del testbench?
+--------------------------------------------------------------------------
+- for generate es una sentencia concurrente: se resuelve al elaborar el
+  diseno y crea N copias de hardware que existen todas al mismo tiempo
+  (las 4 etapas gen_etapas:0..3 del RTL Viewer).
+- for loop es una sentencia secuencial dentro de un process: se ejecuta
+  paso a paso en el tiempo de simulacion, con wait entre iteraciones, para
+  aplicar estimulos uno tras otro. No genera hardware.
+- Uno describe estructura (que hay); el otro, una secuencia (que pasa).
+
+5. Por que la verificacion exhaustiva requiere 512 casos para dos operandos
+   de 4 bits y Cin?
+---------------------------------------------------------------------------
+A tiene 2^4 = 16 valores posibles, B tiene 16 y Cin tiene 2.
+Total de combinaciones: 16 x 16 x 2 = 512 = 2^9 (9 bits de entrada:
+4 + 4 + 1). Probar todas garantiza que el circuito es correcto para
+cualquier entrada posible. Con N = 2: 4 x 4 x 2 = 32 casos.
+
+6. Que permite observar cada visor (RTL Viewer y Technology Map Viewer)?
+   Por que una sintesis sin errores no reemplaza la simulacion funcional?
+------------------------------------------------------------------------
+- RTL Viewer: el circuito tal como fue descripto, a nivel de registros y
+  logica generica: jerarquia, instancias, buses y conexiones (las 4 etapas
+  y la cadena de acarreo). No depende de la FPGA.
+- Technology Map Viewer: como quedo implementado en la FPGA despues de la
+  optimizacion: buffers de entrada/salida (IO_IBUF / IO_OBUF) y celdas
+  logicas (LUT) de la Cyclone IV.
+- La sintesis solo verifica que el codigo sea valido y que pueda
+  construirse en hardware; no comprueba que haga lo que se quiere.
+  Por ejemplo, escribir "and" en lugar de "or" en el Cout sintetiza sin
+  errores pero suma mal. Eso solo lo detecta la simulacion funcional
+  comparando con los resultados esperados.

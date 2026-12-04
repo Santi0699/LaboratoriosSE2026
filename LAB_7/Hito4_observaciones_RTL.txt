@@ -1,0 +1,27 @@
+LABORATORIO 7 - HITO 4
+Sumador parametrizable sumador_n (generic N + for generate)
+===========================================================
+
+Top de sintesis: sumador_n, con N = 4 (valor por defecto del generic)
+
+Observaciones en RTL Viewer
+---------------------------
+- El for generate creo 4 instancias de sumador_completo al elaborar el
+  diseno: gen_etapas:0:FA, gen_etapas:1:FA, gen_etapas:2:FA y
+  gen_etapas:3:FA (una por cada bit, i = 0..N-1).
+- Cada etapa i recibe A(i) y B(i) desde los buses A[3..0] y B[3..0] y
+  entrega S(i) al bus S[3..0].
+- El vector carry(N downto 0) forma la cadena de acarreo:
+  Cin = carry(0) -> etapa 0 -> carry(1) -> etapa 1 -> carry(2) ->
+  etapa 2 -> carry(3) -> etapa 3 -> carry(4) = Cout.
+- La estructura resultante es la misma que la del diseno grafico
+  sumador4_bdf (4 sumadores completos en cascada), pero obtenida sin
+  instanciar ni conectar las etapas a mano.
+
+Comparacion con el diseno grafico
+---------------------------------
+En sumador4_bdf las cuatro etapas y los acarreos c1, c2, c3 se dibujaron
+manualmente. En sumador_n la misma arquitectura genera N etapas: para un
+sumador de 2 bits solo se cambia N = 2, sin modificar el codigo ni agregar
+instancias. El for generate describe hardware replicado (todas las etapas
+existen a la vez), no una secuencia de operaciones en el tiempo.

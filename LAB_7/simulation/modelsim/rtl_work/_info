@@ -1,0 +1,221 @@
+m255
+K4
+z2
+!s11e vcom 2020.1 2020.02, Feb 28 2020
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dE:/Laboratorio7/simulation/modelsim
+Emedio_sumador
+Z1 w1796337424
+Z2 DPx3 std 6 textio 0 22 zE1`LPoLg^DX3Oz^4Fj1K3
+Z3 DPx4 ieee 14 std_logic_1164 0 22 cVAk:aDinOX8^VGI1ekP<3
+!i122 0
+R0
+Z4 8E:/Laboratorio7/medio_sumador.vhd
+Z5 FE:/Laboratorio7/medio_sumador.vhd
+l0
+L5 1
+VMEk`e9Q4mjRT;S3FcP9QE2
+!s100 G4kd^2K7Z>HPPbbl@PIV?2
+Z6 OV;C;2020.1;71
+31
+Z7 !s110 1796350199
+!i10b 1
+Z8 !s108 1796350199.000000
+Z9 !s90 -reportprogress|300|-93|-work|work|E:/Laboratorio7/medio_sumador.vhd|
+Z10 !s107 E:/Laboratorio7/medio_sumador.vhd|
+!i113 1
+Z11 o-93 -work work
+Z12 tExplicit 1 CvgOpt 0
+Artl
+R2
+R3
+Z13 DEx4 work 13 medio_sumador 0 22 MEk`e9Q4mjRT;S3FcP9QE2
+!i122 0
+l15
+L14 5
+V4RcN8mHXY4gZmClE[]ce13
+!s100 Z3JLWP8kEf^LDlOY<n7nK3
+R6
+31
+R7
+!i10b 1
+R8
+R9
+R10
+!i113 1
+R11
+R12
+Esumador4_bdf
+Z14 w1796349684
+R2
+R3
+!i122 3
+R0
+Z15 8E:/Laboratorio7/sumador4_bdf.vhd
+Z16 FE:/Laboratorio7/sumador4_bdf.vhd
+l0
+L25 1
+VHDX7T@?hL`M5fd=N`dD:K2
+!s100 _[K]MNn]U7am?aA?<nXl13
+R6
+31
+Z17 !s110 1796350200
+!i10b 1
+Z18 !s108 1796350200.000000
+Z19 !s90 -reportprogress|300|-93|-work|work|E:/Laboratorio7/sumador4_bdf.vhd|
+Z20 !s107 E:/Laboratorio7/sumador4_bdf.vhd|
+!i113 1
+R11
+R12
+Abdf_type
+R2
+R3
+Z21 DEx4 work 12 sumador4_bdf 0 22 HDX7T@?hL`M5fd=N`dD:K2
+!i122 3
+l53
+L36 55
+VhL;`lkcaTMPOaNHgCJBCS1
+!s100 5JiP?=;32@mleJQ6aefgY2
+R6
+31
+R17
+!i10b 1
+R18
+R19
+R20
+!i113 1
+R11
+R12
+Esumador_completo
+R1
+R2
+R3
+!i122 1
+R0
+Z22 8E:/Laboratorio7/sumador_completo.vhd
+Z23 FE:/Laboratorio7/sumador_completo.vhd
+l0
+L5 1
+VjJ_9A:>U_=21LSkj9zDWK1
+!s100 ledOVim80fnPlI3OUfT@A3
+R6
+31
+R17
+!i10b 1
+R18
+Z24 !s90 -reportprogress|300|-93|-work|work|E:/Laboratorio7/sumador_completo.vhd|
+Z25 !s107 E:/Laboratorio7/sumador_completo.vhd|
+!i113 1
+R11
+R12
+Aestructural
+R13
+R2
+R3
+Z26 DEx4 work 16 sumador_completo 0 22 jJ_9A:>U_=21LSkj9zDWK1
+!i122 1
+l19
+L15 14
+VNcUk?SY;R3=T3__6NX[Rz0
+!s100 Zg`gFQmlh4dgD::OQKJL62
+R6
+31
+R17
+!i10b 1
+R18
+R24
+R25
+!i113 1
+R11
+R12
+Esumador_n
+R1
+R2
+R3
+!i122 2
+R0
+Z27 8E:/Laboratorio7/sumador_n.vhd
+Z28 FE:/Laboratorio7/sumador_n.vhd
+l0
+L5 1
+V3?AJG>4OQI1GYZa^>1K`z1
+!s100 f^[e0k:5`_=4i9X0;Z[3o1
+R6
+31
+R17
+!i10b 1
+R18
+Z29 !s90 -reportprogress|300|-93|-work|work|E:/Laboratorio7/sumador_n.vhd|
+Z30 !s107 E:/Laboratorio7/sumador_n.vhd|
+!i113 1
+R11
+R12
+Aestructural
+R26
+R2
+R3
+DEx4 work 9 sumador_n 0 22 3?AJG>4OQI1GYZa^>1K`z1
+!i122 2
+l20
+L18 18
+VY2cN;4f9>2YzK1e42Mh`K3
+!s100 oe`>W;eBNzo?e2MTm6hC62
+R6
+31
+R17
+!i10b 1
+R18
+R29
+R30
+!i113 1
+R11
+R12
+Etb_sumador_n
+Z31 w1796350084
+Z32 DPx4 ieee 11 numeric_std 0 22 aU^R8eGcicLcUFIaBQSL>3
+R2
+R3
+!i122 4
+R0
+Z33 8E:/Laboratorio7/tb_sumador_n.vhd
+Z34 FE:/Laboratorio7/tb_sumador_n.vhd
+l0
+L7 1
+Va3Y2E<jH<97Zo;IU_kHdP2
+!s100 oM7ONJT?Xd>HlHeKIeS6o3
+R6
+31
+R17
+!i10b 1
+R18
+Z35 !s90 -reportprogress|300|-93|-work|work|E:/Laboratorio7/tb_sumador_n.vhd|
+!s107 E:/Laboratorio7/tb_sumador_n.vhd|
+!i113 1
+R11
+R12
+Asim
+R21
+R32
+R2
+R3
+DEx4 work 12 tb_sumador_n 0 22 a3Y2E<jH<97Zo;IU_kHdP2
+!i122 4
+l18
+L10 61
+VHj[WP4h8:1d?HUfD[9eb_3
+!s100 Gk]De[KDV?BZ`K118GY_z2
+R6
+31
+R17
+!i10b 1
+R18
+R35
+Z36 !s107 E:/Laboratorio7/tb_sumador_n.vhd|
+!i113 1
+R11
+R12

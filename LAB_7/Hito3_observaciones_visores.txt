@@ -1,0 +1,66 @@
+LABORATORIO 7 - HITO 3
+Sumador de 4 bits mediante diagrama de bloques (sumador4_bdf.bdf)
+=================================================================
+
+Herramienta: Quartus Prime Lite 20.1
+Top de sintesis: sumador4_bdf
+Dispositivo: Cyclone IV E EP4CE22F17C6
+
+
+1. Diseno grafico
+-----------------
+Cuatro instancias de sumador_completo conectadas como sumador de acarreo
+propagado (ripple carry). Los buses A[3..0], B[3..0] y S[3..0] se
+conectan a cada etapa por nombre; los acarreos intermedios c1, c2 y c3
+encadenan las etapas desde el bit menos significativo al mas significativo.
+
+  Instancia | Bit | A    | B    | Cin | S    | Cout
+  ----------+-----+------+------+-----+------+-----
+  inst      |  0  | A[0] | B[0] | Cin | S[0] | c1
+  inst4     |  1  | A[1] | B[1] | c1  | S[1] | c2
+  inst6     |  2  | A[2] | B[2] | c2  | S[2] | c3
+  inst5     |  3  | A[3] | B[3] | c3  | S[3] | Cout
+
+
+2. Resultado de la sintesis (Analysis & Synthesis)
+--------------------------------------------------
+- 0 errores, 1 warning (18236: cantidad de procesadores no especificada;
+  solo afecta el rendimiento de la compilacion, no el diseno).
+- Jerarquia elaborada: sumador4_bdf -> sumador_completo (inst, inst4,
+  inst5, inst6) -> medio_sumador (MS1, MS2).
+
+
+3. RTL Viewer
+-------------
+- Muestra el circuito tal como fue descripto: las cuatro instancias
+  sumador_completo como bloques jerarquicos (se pueden expandir para ver
+  los dos medio_sumador internos de cada una).
+- Los buses de entrada A[3..0] y B[3..0] se separan en sus bits
+  individuales (0, 1, 2, 3), y cada bit entra a la etapa correspondiente.
+- Se identifica la cadena de acarreo: Cin entra a la etapa del bit 0,
+  el Cout de cada etapa entra al Cin de la siguiente, y el Cout de la
+  etapa del bit 3 es la salida Cout.
+- Las salidas S de las cuatro etapas se agrupan en el bus S[3..0].
+
+
+4. Technology Map Viewer (Post-Mapping)
+---------------------------------------
+- Muestra la implementacion sobre los recursos reales de la FPGA, despues
+  de la optimizacion.
+- Aparecen buffers de entrada (IO_IBUF) para cada bit de A, B y para Cin,
+  y buffers de salida (IO_OBUF) para cada bit de S y para Cout: 9 entradas
+  y 5 salidas, es decir 14 pines.
+- Cada sumador_completo queda implementado con celdas logicas (LUT) de la
+  Cyclone IV; las compuertas xor/and/or de los medios sumadores ya no se
+  ven por separado, sino combinadas dentro de las LUT.
+- La cadena de acarreo se mantiene: la salida Cout de cada etapa alimenta
+  la entrada de acarreo de la siguiente.
+
+
+5. Comparacion
+--------------
+El RTL Viewer representa la estructura logica descripta por el disenador
+(jerarquia, instancias y conexiones), independiente de la tecnologia.
+El Technology Map Viewer representa como el sintetizador mapeo ese
+circuito sobre los elementos fisicos de la FPGA (buffers de E/S y celdas
+logicas). Ambos conservan las 4 etapas y la propagacion del acarreo.

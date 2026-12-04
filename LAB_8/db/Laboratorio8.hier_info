@@ -1,0 +1,39 @@
+|cambiar_led
+CLOCK_50 => sincronizador_2ff:u_sync_key1.clk
+CLOCK_50 => led_reg.CLK
+CLOCK_50 => sincronizador_2ff:u_sync_key0.clk
+CLOCK_50 => detector_flanco:u_det.clk
+KEY[0] => sincronizador_2ff:u_sync_key0.entrada_async
+KEY[1] => sincronizador_2ff:u_sync_key1.entrada_async
+LED[0] <= led_reg.DB_MAX_OUTPUT_PORT_TYPE
+LED[1] <= <GND>
+LED[2] <= <GND>
+LED[3] <= <GND>
+LED[4] <= <GND>
+LED[5] <= <GND>
+LED[6] <= <GND>
+LED[7] <= <GND>
+
+
+|cambiar_led|sincronizador_2ff:u_sync_key1
+clk => etapa2.CLK
+clk => etapa1.CLK
+entrada_async => etapa1.DATAIN
+salida_sync <= etapa2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|cambiar_led|sincronizador_2ff:u_sync_key0
+clk => etapa2.CLK
+clk => etapa1.CLK
+entrada_async => etapa1.DATAIN
+salida_sync <= etapa2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|cambiar_led|detector_flanco:u_det
+clk => q_prev.CLK
+reset => pulso.IN1
+entrada_sync => pulso.IN1
+entrada_sync => q_prev.DATAIN
+pulso <= pulso.DB_MAX_OUTPUT_PORT_TYPE
+
+

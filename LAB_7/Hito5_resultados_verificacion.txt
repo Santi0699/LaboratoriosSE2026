@@ -1,0 +1,55 @@
+LABORATORIO 7 - HITO 5
+Verificacion automatizada y comparacion
+=======================================
+
+Herramientas: Quartus Prime Lite 20.1 + ModelSim - Intel FPGA Starter Edition 2020.1
+Testbench:    tb_sumador_n.vhd (constante N, tres for anidados)
+
+
+1. Metodo
+---------
+- Se recorren todas las combinaciones de A, B y Cin con tres bucles
+  for anidados (a_int, b_int, cin_int).
+- En cada caso se espera 10 ns y se calcula
+      resultado_esperado := a_int + b_int + cin_int;
+  que se convierte a un vector de N+1 bits y se compara con (Cout & S)
+  mediante assert. Si falla, el mensaje indica los operandos, el valor
+  obtenido y el esperado.
+- La confirmacion final se emite solo despues de completar todos los
+  casos, junto con la cantidad de casos probados.
+
+
+2. Resultados
+-------------
+ Diseno probado    | N | Casos            | Tiempo  | Resultado
+ ------------------+---+------------------+---------+----------------------------------
+ sumador_n         | 4 | 16 x 16 x 2 = 512| 5120 ns | tb_sumador_n (N=4): 512 casos OK
+ sumador_n         | 2 |  4 x  4 x 2 =  32|  320 ns | tb_sumador_n (N=2): 32 casos OK
+ sumador4_bdf      | 4 | 16 x 16 x 2 = 512| 5120 ns | tb_sumador_n (N=4): 512 casos OK
+
+Ninguna comprobacion fallo en las tres ejecuciones.
+
+Ejemplos observados en Wave:
+- N=4: A=0000, B=1101, Cin=1 -> S=1110, Cout=0   (0 + 13 + 1 = 14)
+- N=2: A=11,   B=11,   Cin=1 -> S=11,   Cout=1   (3 + 3 + 1 = 7 = 111)
+- sumador4_bdf: A=1111, B=1111, Cin=1 -> S=1111, Cout=1 (15 + 15 + 1 = 31)
+
+
+3. Verificacion del diseno grafico
+----------------------------------
+Se reutilizo el mismo testbench con N = 4, dejando comentada la instancia
+de sumador_n y activa una instancia de sumador4_bdf con las mismas
+conexiones de puertos (A, B, Cin, S, Cout).
+Como ModelSim no simula archivos .bdf, se uso el VHDL generado por Quartus
+(File > Create/Update > Create HDL Design File from Current File),
+sumador4_bdf.vhd, agregado solo a la lista de archivos del testbench y no
+como fuente del proyecto.
+En la jerarquia de la simulacion el UUT aparece como sumador4_bdf(bdf_type).
+
+
+4. Comparacion
+--------------
+Las dos implementaciones del sumador de 4 bits (grafica y parametrizable)
+superan los mismos 512 casos, por lo que son funcionalmente equivalentes.
+La version parametrizable ademas se reutilizo para N = 2 cambiando solo
+la constante del testbench, sin modificar la arquitectura.

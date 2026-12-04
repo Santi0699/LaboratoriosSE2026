@@ -1,0 +1,69 @@
+LABORATORIO 7 - HITO 1
+Experimento: assert con valor esperado incorrecto
+=================================================
+
+Herramientas: Quartus Prime Lite 20.1 + ModelSim - Intel FPGA Starter Edition 2020.1
+Testbench:    tb_medio_sumador.vhd
+Circuito:     medio_sumador.vhd (sin modificar)
+
+
+1. Modificacion realizada
+-------------------------
+En la constante TABLA del testbench se cambio el valor esperado de C para
+el caso A=1, B=1:
+
+    Original:   ('1', '1', '0', '1')   -- S esperada = 0, C esperado = 1
+    Modificado: ('1', '1', '0', '0')   -- C esperado = 0 (incorrecto)
+
+El circuito medio_sumador no se modifico.
+
+
+2. Resultado en el Transcript
+-----------------------------
+# ** Note: Caso 0: A='0' B='0' -> S='0' C='0'
+#    Time: 10 ns  Iteration: 0  Instance: /tb_medio_sumador
+# ** Note: Caso 1: A='0' B='1' -> S='1' C='0'
+#    Time: 20 ns  Iteration: 0  Instance: /tb_medio_sumador
+# ** Note: Caso 2: A='1' B='0' -> S='1' C='0'
+#    Time: 30 ns  Iteration: 0  Instance: /tb_medio_sumador
+# ** Note: Caso 3: A='1' B='1' -> S='0' C='1'
+#    Time: 40 ns  Iteration: 0  Instance: /tb_medio_sumador
+# ** Error: Fallo en C | A='1' B='1' | obtenido='1' esperado='0'
+#    Time: 40 ns  Iteration: 0  Instance: /tb_medio_sumador
+# ** Error: tb_medio_sumador: 1 comprobaciones fallidas
+#    Time: 40 ns  Iteration: 0  Instance: /tb_medio_sumador
+
+
+3. Observaciones
+----------------
+- Mensaje: "Fallo en C | A='1' B='1' | obtenido='1' esperado='0'".
+  Indica los valores de entrada, la salida verificada (C), el valor
+  obtenido y el esperado.
+- Severidad: error.
+- Instante: 40 ns, al comprobar el cuarto caso (A=1, B=1), despues de
+  esperar 10 ns a que se actualicen las salidas.
+- Interrupcion: la simulacion NO se detuvo. Con la configuracion por
+  defecto, ModelSim solo detiene la ejecucion ante severity failure;
+  con severity error informa el fallo y continua. Por eso tambien se
+  muestra el resumen final ("1 comprobaciones fallidas").
+  (El umbral se configura en Simulate > Runtime Options > Assertions.)
+
+
+4. Explicacion
+--------------
+El circuito es correcto: 1 + 1 = 10 en binario, es decir S = 0 y C = 1,
+y eso es lo que entrega el medio sumador (obtenido C = '1').
+El error lo informa el testbench porque el assert compara la salida contra
+el valor que el testbench considera correcto. Al estar mal ese valor
+esperado, la comprobacion falla aunque el diseno funcione bien.
+Esto muestra que un assert puede reportar un error sin que el circuito
+este mal: tambien hay que verificar el propio testbench.
+
+
+5. Restauracion
+---------------
+Se volvio a poner el valor original ('1', '1', '0', '1'), se recompilo
+y se ejecuto nuevamente la simulacion, obteniendo:
+
+# ** Note: tb_medio_sumador: 4 casos OK
+#    Time: 40 ns  Iteration: 0  Instance: /tb_medio_sumador
